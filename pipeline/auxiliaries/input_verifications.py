@@ -16,7 +16,7 @@ sys.path.append(str(SCRIPT_DIR.parent.parent))
 from pipeline.flask.flask_interface_consts import WEBSERVER_NAME
 
 
-ILLEGAL_CHARS_IN_FILE_NAMES = '\\/:*?\"\'<>` |(),;&'
+ILLEGAL_CHARS_IN_FILE_NAMES = '\\/:*?\"\'<>` |(),;&${}'
 
 
 def prepare_and_verify_input_data(logger, times_logger, config: Config):

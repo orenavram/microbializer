@@ -7,7 +7,7 @@ finished / bad_input / internal_error, and emails a summary to the owners.
 Error classification (based on error.txt content):
   - No error.txt + finished marker exists  -> finished
   - error.txt contains a Python traceback
-    or "Error in command:" prefix           -> internal_error (needs investigation)
+    or "Error in [function "..." in ]command:" -> internal_error (needs investigation)
   - error.txt exists with only readable text -> bad_input (user's fault)
   - Neither file exists                      -> still running (skipped)
 """
@@ -37,7 +37,7 @@ OWNER_EMAILS = [OWNER_EMAIL] + ADDITIONAL_OWNER_EMAILS
 
 # Patterns that indicate a non-user-facing (internal) error
 _INTERNAL_ERROR_PATTERNS = re.compile(
-    r'Traceback \(most recent call last\):|Error in command:',
+    r'Traceback \(most recent call last\):|Error in (?:function "[^"]*" in )?command:',
     re.MULTILINE,
 )
 
